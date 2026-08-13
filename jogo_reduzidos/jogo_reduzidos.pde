@@ -1,6 +1,6 @@
 import processing.sound.*;
 
-// --- ESTADOS E CONTROLE ---
+// ESTADOS E CONTROLE
 int estado = 5; 
 int modo = 0; 
 int opcaoMenu = 0, selecionado = 0, perguntaAtual = 0;
@@ -11,12 +11,12 @@ boolean respondeu = false, botaoEnter = false, relogioAtivo = false;
 
 int[] valores = {1000, 5000, 20000, 100000, 500000, 1000000};
 
-// --- CONTAINERS DE MÍDIA ---
+// CONTAINERS DE MÍDIA
 PImage imgFundo, imgIcone, imgBotao; 
 SoundFile somCena;
 String somCarregado = "";
 
-// --- BANCOS DE PERGUNTAS ---
+//BANCOS DE PERGUNTAS
 String[][] jogo = new String[6][];
 String[] alternativas = new String[4];
 
@@ -59,7 +59,7 @@ String[][] dificeisInfantil = {
   {"Pokémon do tipo fogo?", "Pikachu", "Squirtle", "Charmander", "Bulbassauro", "2"}
 };
 
-// --- SETUP E DRAW ---
+//SETUP E DRAW
 void setup() {
   size(800, 600);
   frameRate(30); 
@@ -79,7 +79,7 @@ void draw() {
   }
 }
 
-// --- GERENCIADOR DE RECURSOS ---
+// GERENCIADOR DE RECURSOS
 void gerenciarSom(String arquivo, boolean loop) {
   if (somCarregado.equals(arquivo)) return;
   if (somCena != null) { try { somCena.stop(); } catch (Exception e) {} somCena = null; }
@@ -90,7 +90,7 @@ void gerenciarSom(String arquivo, boolean loop) {
   } catch (Exception e) { println("Erro áudio: " + arquivo); }
 }
 
-// --- TELAS ---
+// TELAS
 void telaCapa() {
   if (imgFundo != null) image(imgFundo, 0, 0, width, height);
   fill(frameCount % 40 < 20 ? color(34, 139, 34) : color(144, 238, 144));
@@ -211,7 +211,7 @@ void desenhaAlt(int id, int x, int y, int w, int h, String txt) {
   noStroke(); fill(255); textSize(16); text(txt, x + 10, y + 10, w - 20, h - 20);
 }
 
-// --- LÓGICA DO JOGO ---
+// LÓGICA DO JOGO
 void montarJogo() {
   String[][] f, m, d;
   if (modo == 0) { f = faceisGeral; m = mediasGeral; d = dificeisGeral; }
